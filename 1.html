@@ -23,8 +23,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
-    <!-- Top Scroll Progress & Ambient Cursor Glow -->
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <!-- Ambient Cursor Glow -->
     <div class="spotlight" aria-hidden="true"></div>
 
     <!-- Ambient Background Glows -->
@@ -67,7 +66,7 @@
                 </button>
 
                 <a
-                    href="assets/Sharad_Kurmi_Resume.pdf"
+                    href="Sharad_Kurmi_Resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="nav-cv-btn"
@@ -99,7 +98,7 @@
                 <li><a href="#contact" class="mobile-nav-link">Contact</a></li>
                 <li>
                     <a
-                        href="assets/Sharad_Kurmi_Resume.pdf"
+                        href="Sharad_Kurmi_Resume.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="mobile-cv-link"
@@ -144,13 +143,17 @@
                             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                         </a>
                         <a
-                            href="assets/Sharad_Kurmi_Resume.pdf"
+                            href="Sharad_Kurmi_Resume.pdf"
                             download="Sharad_Kurmi_Resume.pdf"
                             class="btn btn-secondary"
                         >
                             <i class="fa-solid fa-download" aria-hidden="true"></i>
                             <span>Download CV</span>
                         </a>
+                        <button type="button" class="btn btn-secondary" id="open-resume-modal">
+                            <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            <span>View CV</span>
+                        </button>
                         <a href="#contact" class="btn btn-ghost">
                             <span>Contact Me</span>
                         </a>
@@ -464,7 +467,7 @@
                     <!-- Project 1 -->
                     <article class="project-card reveal" data-project-type="webapp">
                         <div class="project-thumb">
-                            <img src="assets/images/project-1.jpg" alt="Personal Portfolio v1 screenshot" loading="lazy">
+                            <img src="project-1.jpg" alt="Personal Portfolio v1 screenshot" loading="lazy">
                         </div>
                         <div class="project-content">
                             <div class="project-meta">
@@ -496,7 +499,7 @@
                                     type="button"
                                     class="btn-card-secondary preview-btn"
                                     data-title="Personal Portfolio v1"
-                                    data-image="assets/images/project-1.jpg"
+                                    data-image="project-1.jpg"
                                     data-desc="My first responsive portfolio website built with HTML, CSS, and JavaScript, featuring a custom cursor spotlight effect, social links, and EmailJS contact form integration."
                                     data-tags="HTML5,CSS3,JavaScript,EmailJS"
                                     data-url="https://sharadkurmi35-dotcom.github.io/portfolio/"
@@ -512,7 +515,7 @@
                     <!-- Project 2 -->
                     <article class="project-card reveal" data-project-type="webapp">
                         <div class="project-thumb">
-                            <img src="assets/images/project-2.jpg" alt="Interactive Date Proposal Web App screenshot" loading="lazy">
+                            <img src="project-2.jpg" alt="Interactive Date Proposal Web App screenshot" loading="lazy">
                         </div>
                         <div class="project-content">
                             <div class="project-meta">
@@ -543,7 +546,7 @@
                                     type="button"
                                     class="btn-card-secondary preview-btn"
                                     data-title="Interactive Date Proposal UI"
-                                    data-image="assets/images/project-2.jpg"
+                                    data-image="project-2.jpg"
                                     data-desc="Playful interactive dating web app designed with clean card styling, custom illustration framing, and dynamic Yes/No button behavior."
                                     data-tags="HTML5,CSS3,JavaScript"
                                     data-url="https://sharadkurmi35-dotcom.github.io/dating-project/"
@@ -559,7 +562,7 @@
                     <!-- Project 3 -->
                     <article class="project-card reveal" data-project-type="webapp">
                         <div class="project-thumb">
-                            <img src="assets/images/project-3.jpg" alt="Neumorphic Calculator App screenshot" loading="lazy">
+                            <img src="project-3.jpg" alt="Neumorphic Calculator App screenshot" loading="lazy">
                         </div>
                         <div class="project-content">
                             <div class="project-meta">
@@ -590,7 +593,7 @@
                                     type="button"
                                     class="btn-card-secondary preview-btn"
                                     data-title="Neumorphic Calculator"
-                                    data-image="assets/images/project-3.jpg"
+                                    data-image="project-3.jpg"
                                     data-desc="A clean calculator web app with soft neumorphic button styling, AC and DE controls, decimal support, and multi-digit arithmetic operations."
                                     data-tags="HTML5,Neumorphism CSS,JavaScript"
                                     data-url="https://www.linkedin.com/posts/sharad-kurmi-96b32b33a_html-css-webdesign-activity-7384311410622799872-3XWS?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFUfNaMBU1IBFcl0ZFSaDNFJb5Mb-Gx4has"
@@ -606,7 +609,7 @@
                     <!-- Project 4 -->
                     <article class="project-card reveal" data-project-type="game">
                         <div class="project-thumb">
-                            <img src="assets/images/project-4.jpg" alt="Rock Paper Scissors Game screenshot" loading="lazy">
+                            <img src="project-4.jpg" alt="Rock Paper Scissors Game screenshot" loading="lazy">
                         </div>
                         <div class="project-content">
                             <div class="project-meta">
@@ -637,7 +640,7 @@
                                     type="button"
                                     class="btn-card-secondary preview-btn"
                                     data-title="Rock Paper Scissors Game"
-                                    data-image="assets/images/project-4.jpg"
+                                    data-image="project-4.jpg"
                                     data-desc="Classic Rock Paper Scissors game against randomized computer choices, complete with persistent round scoreboard and color-coded result feedback."
                                     data-tags="HTML5,CSS3,JS Game Logic"
                                     data-url="https://www.linkedin.com/posts/sharad-kurmi-96b32b33a_webdevelopment-javascript-codingjourney-activity-7382883660087144448-aW73?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFUfNaMBU1IBFcl0ZFSaDNFJb5Mb-Gx4has"
@@ -653,7 +656,7 @@
                     <!-- Project 5 -->
                     <article class="project-card reveal" data-project-type="game">
                         <div class="project-thumb">
-                            <img src="assets/images/project-5.jpg" alt="Tic Tac Toe Game screenshot" loading="lazy">
+                            <img src="project-5.jpg" alt="Tic Tac Toe Game screenshot" loading="lazy">
                         </div>
                         <div class="project-content">
                             <div class="project-meta">
@@ -684,7 +687,7 @@
                                     type="button"
                                     class="btn-card-secondary preview-btn"
                                     data-title="Tic Tac Toe Game"
-                                    data-image="assets/images/project-5.jpg"
+                                    data-image="project-5.jpg"
                                     data-desc="Two-player Tic Tac Toe web game implementing 8 winning-pattern checks, turn state locking, and instant winner announcement banners."
                                     data-tags="HTML5,CSS Grid,DOM Events"
                                     data-url="https://www.linkedin.com/posts/sharad-kurmi-96b32b33a_webdev-learningbydoing-javascriptprojects-activity-7378271613340901376-qxyN?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFUfNaMBU1IBFcl0ZFSaDNFJb5Mb-Gx4has"
@@ -874,6 +877,40 @@
                         <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                     </a>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resume Preview Modal -->
+    <div class="modal-backdrop" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
+        <div class="modal-card resume-modal-card">
+            <div class="resume-modal-header">
+                <h3 id="resume-modal-title">Sharad Kurmi — Resume</h3>
+                <div class="resume-modal-actions">
+                    <a
+                        href="Sharad_Kurmi_Resume.pdf"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn-card-secondary"
+                    >
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        <span>Open Tab</span>
+                    </a>
+                    <a
+                        href="Sharad_Kurmi_Resume.pdf"
+                        download="Sharad_Kurmi_Resume.pdf"
+                        class="btn-card-primary"
+                    >
+                        <i class="fa-solid fa-download" aria-hidden="true"></i>
+                        <span>Download</span>
+                    </a>
+                    <button type="button" class="modal-close resume-close-btn" id="resume-modal-close" aria-label="Close resume modal">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="resume-frame-wrap">
+                <iframe src="" title="Sharad Kurmi Resume PDF" class="resume-frame" id="resume-frame"></iframe>
             </div>
         </div>
     </div>
