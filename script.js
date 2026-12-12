@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initRevealObserver();
     initFilters();
     initProjectModal();
+    initResumeModal();
     initCopyButtons();
     initContactForm();
 });
@@ -80,21 +81,14 @@ function initSpotlight() {
     }
 }
 
-/* 3. Top Scroll Progress, Sticky Header Shadow, and Active Nav Scroll-Spy */
+/* 3. Sticky Header Shadow and Active Nav Scroll-Spy */
 function initScrollUI() {
-    const progressBar = document.getElementById("scroll-progress");
     const header = document.getElementById("site-header");
     const navLinks = document.querySelectorAll(".nav-link");
     const sections = document.querySelectorAll("main section[id]");
 
     const updateOnScroll = () => {
         const scrollTop = window.scrollY;
-        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-        const progress = maxScroll > 0 ? Math.min((scrollTop / maxScroll) * 100, 100) : 0;
-
-        if (progressBar) {
-            progressBar.style.width = `${progress}%`;
-        }
 
         if (header) {
             header.classList.toggle("scrolled", scrollTop > 20);
@@ -349,6 +343,42 @@ function initProjectModal() {
     });
 }
 
+/* 9b. Resume Preview Modal */
+function initResumeModal() {
+    const openBtn = document.getElementById("open-resume-modal");
+    const modal = document.getElementById("resume-modal");
+    const closeBtn = document.getElementById("resume-modal-close");
+    const frame = document.getElementById("resume-frame");
+    if (!openBtn || !modal || !closeBtn || !frame) return;
+
+    const closeModal = () => {
+        modal.hidden = true;
+        document.body.style.overflow = "";
+        openBtn.focus();
+    };
+
+    openBtn.addEventListener("click", () => {
+        if (!frame.getAttribute("src")) {
+            frame.setAttribute("src", "Sharad_Kurmi_Resume.pdf");
+        }
+        modal.hidden = false;
+        document.body.style.overflow = "hidden";
+        closeBtn.focus();
+    });
+
+    closeBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !modal.hidden) {
+            closeModal();
+        }
+    });
+}
+
 /* 10. Copy-to-Clipboard Contact Buttons + Toast */
 function initCopyButtons() {
     document.querySelectorAll(".copy-btn").forEach((btn) => {
@@ -379,12 +409,14 @@ function showToast(message) {
     }, 2800);
 }
 
-/* 11. EmailJS Contact Form Handling */
+/* 11. Contact Form Handling (EmailJS Primary + FormSubmit Fallback) */
 function initContactForm() {
     const form = document.getElementById("contact-form");
     const submitBtn = document.getElementById("submit-btn");
     const statusBox = document.getElementById("form-status");
     if (!form || !submitBtn || !statusBox) return;
+
+    const RECIPIENT_EMAIL = "sharadkurmi35@gmail.com";
 
     if (typeof emailjs !== "undefined") {
         emailjs.init({
@@ -410,11 +442,6 @@ function initContactForm() {
             return;
         }
 
-        if (typeof emailjs === "undefined") {
-            showStatus("Email service could not load. Please email sharadkurmi35@gmail.com directly.", "error");
-            return;
-        }
-
         const btnLabel = submitBtn.querySelector(".btn-text");
         const btnIcon = submitBtn.querySelector("i");
 
@@ -423,27 +450,86 @@ function initContactForm() {
         if (btnIcon) btnIcon.className = "fa-solid fa-spinner fa-spin";
         statusBox.hidden = true;
 
-        try {
-            await emailjs.sendForm("service_hw52q1l", "template_i8ijnud", form);
+        let delivered = false;
+        let lastErrorDetail = "";
+
+        // Primary: EmailJS
+        if (typeof emailjs !== "undefined") {
+            try {
+                await emailjs.sendForm("service_hw52q1l", "template_i8ijnud", form);
+                delivered = true;
+            } catch (error) {
+                lastErrorDetail = error?.text || error?.message || "";
+                console.warn("EmailJS delivery failed, trying FormSubmit fallback:", error);
+            }
+        }
+
+        // Fallback: FormSubmit AJAX endpoint (delivers straight to Gmail once activated)
+        if (!delivered) {
+            try {
+                const res = await fetch(`https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Accept: "application/json"
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        message,
+                        _subject: `Portfolio Inquiry from ${name}`,
+                        _replyto: email,
+                        _template: "table",
+                        _captcha: "false"
+                    })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && (data.success === "true" || data.success === true)) {
+                    delivered = true;
+                } else {
+                    lastErrorDetail = data.message || lastErrorDetail;
+                }
+            } catch (fallbackErr) {
+                console.warn("FormSubmit fallback failed:", fallbackErr);
+            }
+        }
+
+        if (delivered) {
             showStatus("Message sent successfully! Thank you for reaching out.", "success");
             showToast("Message sent successfully!");
             form.reset();
-        } catch (error) {
-            console.error("EMAILJS ERROR:", error);
-            showStatus(
-                "Could not send message right now. Please try again or email sharadkurmi35@gmail.com directly.",
-                "error"
-            );
-        } finally {
-            submitBtn.disabled = false;
-            if (btnLabel) btnLabel.textContent = "Send Message";
-            if (btnIcon) btnIcon.className = "fa-solid fa-paper-plane";
+        } else {
+            const subject = encodeURIComponent(`Portfolio Contact from ${name}`);
+            const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+            const mailtoUrl = `mailto:${RECIPIENT_EMAIL}?subject=${subject}&body=${body}`;
+            const hint = lastErrorDetail
+                ? `Could not send automatically (${lastErrorDetail}).`
+                : "Could not send automatically right now.";
+            showStatusWithMailto(hint, mailtoUrl);
         }
+
+        submitBtn.disabled = false;
+        if (btnLabel) btnLabel.textContent = "Send Message";
+        if (btnIcon) btnIcon.className = "fa-solid fa-paper-plane";
     });
 
     function showStatus(text, type) {
         statusBox.textContent = text;
         statusBox.className = `form-status ${type}`;
+        statusBox.hidden = false;
+    }
+
+    function showStatusWithMailto(text, mailtoUrl) {
+        statusBox.innerHTML = "";
+        const msgEl = document.createElement("div");
+        msgEl.textContent = `${text} You can send it directly via your email app:`;
+        const link = document.createElement("a");
+        link.href = mailtoUrl;
+        link.className = "status-mailto-link";
+        link.innerHTML = '<i class="fa-solid fa-envelope" aria-hidden="true"></i> Open in Email App';
+        statusBox.appendChild(msgEl);
+        statusBox.appendChild(link);
+        statusBox.className = "form-status error";
         statusBox.hidden = false;
     }
 }
