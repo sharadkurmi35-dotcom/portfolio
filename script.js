@@ -2,39 +2,68 @@
    Sharad Kurmi — Portfolio Scripts
    ========================================================================== */
 
+const THEME_STORAGE_KEY = "sharad-portfolio-theme-v2";
+
 document.addEventListener("DOMContentLoaded", () => {
-    initThemeToggle();
-    initSpotlight();
+    const params = new URLSearchParams(window.location.search);
+    const isPreviewMode = params.has("preview") || window.self !== window.top;
+
+    initThemeToggle(params, isPreviewMode);
     initScrollUI();
     initMobileMenu();
     initImageFallbacks();
-    initRoleTyping();
-    initRevealObserver();
+    initLivePortfolioCard(isPreviewMode);
     initFilters();
-    initProjectModal();
+    initProjectModal(isPreviewMode);
     initResumeModal();
     initCopyButtons();
     initContactForm();
 });
 
-/* 1. Theme Toggle (Dark / Light persisted in localStorage) */
-function initThemeToggle() {
+/* 1. Theme Toggle (Clean Editorial Light default + Matte Graphite Dark) */
+function initThemeToggle(params, isPreviewMode) {
     const root = document.documentElement;
     const toggleBtn = document.getElementById("theme-toggle");
-    if (!toggleBtn) return;
 
-    const savedTheme = localStorage.getItem("sharad-portfolio-theme");
-    const initialTheme = savedTheme === "light" ? "light" : "dark";
+    const paramTheme = params.get("theme");
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    const initialTheme =
+        paramTheme === "dark" || paramTheme === "light"
+            ? paramTheme
+            : savedTheme === "dark"
+                ? "dark"
+                : "light";
+
     applyTheme(initialTheme);
+
+    if (isPreviewMode) {
+        window.addEventListener("message", (event) => {
+            if (event.data && event.data.type === "set-theme") {
+                applyTheme(event.data.theme === "dark" ? "dark" : "light");
+            }
+        });
+    }
+
+    if (!toggleBtn) return;
 
     toggleBtn.addEventListener("click", () => {
         const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
         applyTheme(nextTheme);
-        localStorage.setItem("sharad-portfolio-theme", nextTheme);
+        localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+
+        // Sync live portfolio preview iframes when user switches theme
+        document.querySelectorAll(".live-preview-iframe").forEach((iframe) => {
+            try {
+                iframe.contentWindow?.postMessage({ type: "set-theme", theme: nextTheme }, "*");
+            } catch {
+                // Ignore cross-origin preview frames
+            }
+        });
     });
 
     function applyTheme(theme) {
         root.setAttribute("data-theme", theme);
+        if (!toggleBtn) return;
         const icon = toggleBtn.querySelector("i");
         if (icon) {
             icon.className = theme === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
@@ -46,42 +75,7 @@ function initThemeToggle() {
     }
 }
 
-/* 2. Smooth Interpolated Cursor Glow (Desktop only) */
-function initSpotlight() {
-    const spotlight = document.querySelector(".spotlight");
-    if (!spotlight) return;
-
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
-    if (prefersReducedMotion || isCoarsePointer) return;
-
-    let targetX = -999;
-    let targetY = -999;
-    let currentX = -999;
-    let currentY = -999;
-    let isActive = false;
-
-    document.addEventListener("mousemove", (event) => {
-        targetX = event.clientX;
-        targetY = event.clientY;
-        if (!isActive) {
-            currentX = targetX;
-            currentY = targetY;
-            isActive = true;
-            requestAnimationFrame(animateSpotlight);
-        }
-    });
-
-    function animateSpotlight() {
-        currentX += (targetX - currentX) * 0.16;
-        currentY += (targetY - currentY) * 0.16;
-        spotlight.style.left = `${currentX}px`;
-        spotlight.style.top = `${currentY}px`;
-        requestAnimationFrame(animateSpotlight);
-    }
-}
-
-/* 3. Sticky Header Shadow and Active Nav Scroll-Spy */
+/* 2. Sticky Header Shadow and Active Nav Scroll-Spy */
 function initScrollUI() {
     const header = document.getElementById("site-header");
     const navLinks = document.querySelectorAll(".nav-link");
@@ -112,7 +106,7 @@ function initScrollUI() {
     updateOnScroll();
 }
 
-/* 4. Accessible Mobile Drawer Menu */
+/* 3. Accessible Mobile Drawer Menu */
 function initMobileMenu() {
     const menuToggle = document.getElementById("menu-toggle");
     const mobileMenu = document.getElementById("mobile-menu");
@@ -145,7 +139,7 @@ function initMobileMenu() {
     });
 }
 
-/* 5. Clean SVG Fallback if External Profile CDN Fails */
+/* 4. Clean SVG Fallback if External Profile CDN Fails */
 function initImageFallbacks() {
     const applyFallback = (img) => {
         if (img.dataset.fallbackApplied) return;
@@ -153,13 +147,7 @@ function initImageFallbacks() {
         const initials = img.dataset.fallbackInitials || "SK";
         const svg = `
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
-                <defs>
-                    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#1e3a8a"/>
-                        <stop offset="100%" stop-color="#ea580c"/>
-                    </linearGradient>
-                </defs>
-                <rect width="200" height="200" fill="url(#bg)"/>
+                <rect width="200" height="200" fill="#1e293b"/>
                 <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
                       font-family="Arial, sans-serif" font-weight="700" font-size="72" fill="#ffffff">${initials}</text>
             </svg>
@@ -175,79 +163,49 @@ function initImageFallbacks() {
     });
 }
 
-/* 6. Role Typing Animation in Hero */
-function initRoleTyping() {
-    const roleEl = document.getElementById("typed-role");
-    if (!roleEl) return;
+/* 5. Live Self-Updating Portfolio Card Preview */
+function buildScaledPreviewFrame(container, theme) {
+    const iframe = document.createElement("iframe");
+    iframe.className = "live-preview-iframe";
+    iframe.title = "Live preview of Sharad Kurmi Portfolio";
+    iframe.loading = "lazy";
+    iframe.tabIndex = -1;
+    iframe.setAttribute("aria-hidden", "true");
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
+    const baseUrl = `${window.location.pathname}?preview=1&theme=${encodeURIComponent(theme)}`;
+    iframe.src = baseUrl;
 
-    const roles = [
-        "Full Stack Developer",
-        "B.Tech (IT) Student",
-        "Frontend UI Crafter",
-        "JavaScript & API Builder"
-    ];
+    const updateScale = () => {
+        const w = container.clientWidth;
+        if (!w) return;
+        const scale = w / 1280;
+        iframe.style.transform = `scale(${scale})`;
+    };
 
-    let roleIndex = 0;
-    let charIndex = roles[0].length;
-    let isDeleting = true;
+    container.innerHTML = "";
+    container.appendChild(iframe);
+    updateScale();
 
-    setTimeout(tick, 1800);
-
-    function tick() {
-        const currentRole = roles[roleIndex];
-
-        if (isDeleting) {
-            charIndex -= 1;
-            roleEl.textContent = currentRole.slice(0, charIndex);
-            if (charIndex <= 0) {
-                isDeleting = false;
-                roleIndex = (roleIndex + 1) % roles.length;
-                setTimeout(tick, 350);
-                return;
-            }
-            setTimeout(tick, 45);
-        } else {
-            charIndex += 1;
-            roleEl.textContent = currentRole.slice(0, charIndex);
-            if (charIndex >= currentRole.length) {
-                isDeleting = true;
-                setTimeout(tick, 1800);
-                return;
-            }
-            setTimeout(tick, 80);
-        }
-    }
-}
-
-/* 7. Scroll Reveal Observer */
-function initRevealObserver() {
-    const revealEls = document.querySelectorAll(".reveal");
-    if (!revealEls.length) return;
-
-    if (!("IntersectionObserver" in window)) {
-        revealEls.forEach((el) => el.classList.add("visible"));
-        return;
+    if ("ResizeObserver" in window) {
+        const observer = new ResizeObserver(updateScale);
+        observer.observe(container);
+    } else {
+        window.addEventListener("resize", updateScale);
     }
 
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add("visible");
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
-    );
-
-    revealEls.forEach((el) => observer.observe(el));
+    return iframe;
 }
 
-/* 8. Skills & Projects Filter Pills */
+function initLivePortfolioCard(isPreviewMode) {
+    if (isPreviewMode) return;
+    const stage = document.getElementById("live-portfolio-stage");
+    if (!stage) return;
+
+    const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+    buildScaledPreviewFrame(stage, currentTheme);
+}
+
+/* 6. Skills & Projects Filter Pills */
 function initFilters() {
     setupFilterGroup("[data-skill-filter]", ".skill-card", "data-skill-filter", "data-category");
     setupFilterGroup("[data-project-filter]", ".project-card", "data-project-filter", "data-project-type");
@@ -270,19 +228,17 @@ function initFilters() {
                 cards.forEach((card) => {
                     const match = selected === "all" || card.getAttribute(itemAttr) === selected;
                     card.classList.toggle("is-hidden", !match);
-                    if (match) {
-                        card.classList.add("visible");
-                    }
                 });
             });
         });
     }
 }
 
-/* 9. Project Preview Modal */
-function initProjectModal() {
+/* 7. Project Preview Modal */
+function initProjectModal(isPreviewMode) {
     const modal = document.getElementById("project-modal");
     const closeBtn = document.getElementById("modal-close");
+    const mediaWrap = document.getElementById("modal-media-wrap");
     const modalImg = document.getElementById("modal-image");
     const modalTitle = document.getElementById("modal-title");
     const modalDesc = document.getElementById("modal-desc");
@@ -290,19 +246,30 @@ function initProjectModal() {
     const modalLink = document.getElementById("modal-link");
     const modalCta = document.getElementById("modal-cta");
 
-    if (!modal) return;
+    if (!modal || !mediaWrap) return;
 
     let lastFocused = null;
 
     document.querySelectorAll(".preview-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
             lastFocused = btn;
-            modalImg.src = btn.dataset.image || "";
-            modalImg.alt = `${btn.dataset.title || "Project"} preview`;
             modalTitle.textContent = btn.dataset.title || "Project";
             modalDesc.textContent = btn.dataset.desc || "";
             modalLink.href = btn.dataset.url || "#";
             modalCta.textContent = btn.dataset.cta || "Open Project";
+
+            mediaWrap.innerHTML = "";
+            if (btn.dataset.liveSelf === "true" && !isPreviewMode) {
+                const stage = document.createElement("div");
+                stage.className = "modal-live-stage";
+                mediaWrap.appendChild(stage);
+                const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
+                buildScaledPreviewFrame(stage, currentTheme);
+            } else {
+                modalImg.src = btn.dataset.image || "";
+                modalImg.alt = `${btn.dataset.title || "Project"} preview`;
+                mediaWrap.appendChild(modalImg);
+            }
 
             modalTags.innerHTML = "";
             (btn.dataset.tags || "")
@@ -324,6 +291,8 @@ function initProjectModal() {
     const closeModal = () => {
         modal.hidden = true;
         document.body.style.overflow = "";
+        mediaWrap.innerHTML = "";
+        mediaWrap.appendChild(modalImg);
         if (lastFocused) {
             lastFocused.focus();
             lastFocused = null;
@@ -343,7 +312,7 @@ function initProjectModal() {
     });
 }
 
-/* 9b. Resume Preview Modal */
+/* 8. Resume Preview Modal */
 function initResumeModal() {
     const openBtn = document.getElementById("open-resume-modal");
     const modal = document.getElementById("resume-modal");
@@ -379,7 +348,7 @@ function initResumeModal() {
     });
 }
 
-/* 10. Copy-to-Clipboard Contact Buttons + Toast */
+/* 9. Copy-to-Clipboard Contact Buttons + Toast */
 function initCopyButtons() {
     document.querySelectorAll(".copy-btn").forEach((btn) => {
         btn.addEventListener("click", async () => {
@@ -409,7 +378,7 @@ function showToast(message) {
     }, 2800);
 }
 
-/* 11. Contact Form Handling (EmailJS Primary + FormSubmit Fallback) */
+/* 10. Contact Form Handling (EmailJS Primary + FormSubmit Fallback) */
 function initContactForm() {
     const form = document.getElementById("contact-form");
     const submitBtn = document.getElementById("submit-btn");
@@ -453,7 +422,6 @@ function initContactForm() {
         let delivered = false;
         let lastErrorDetail = "";
 
-        // Primary: EmailJS
         if (typeof emailjs !== "undefined") {
             try {
                 await emailjs.sendForm("service_hw52q1l", "template_i8ijnud", form);
@@ -464,7 +432,6 @@ function initContactForm() {
             }
         }
 
-        // Fallback: FormSubmit AJAX endpoint (delivers straight to Gmail once activated)
         if (!delivered) {
             try {
                 const res = await fetch(`https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`, {

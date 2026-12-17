@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sharad Kurmi — Web & Full-Stack Developer and B.Tech IT student at Barkatullah University, Bhopal. Explore projects, skills, and contact details.">
-    <title>Sharad Kurmi | Web Developer Portfolio</title>
+    <meta name="description" content="Sharad Kurmi — Web Developer and B.Tech IT student at Barkatullah University, Bhopal. Explore projects, skills, resume, and contact details.">
+    <title>Sharad Kurmi — Web Developer</title>
 
-    <!-- Custom SVG Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff7a18'/%3E%3Cstop offset='50%25' stop-color='%23ff006e'/%3E%3Cstop offset='100%25' stop-color='%233b82f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-weight='800' font-size='28' fill='url(%23g)'%3ESK%3C/text%3E%3C/svg%3E">
+    <!-- Simple Initials Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-weight='700' font-size='26' fill='%23ffffff'%3ESK%3C/text%3E%3C/svg%3E">
 
-    <!-- Google Fonts -->
+    <!-- Clean Human Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Icons & Styles -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
@@ -23,16 +23,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
-    <!-- Ambient Cursor Glow -->
-    <div class="spotlight" aria-hidden="true"></div>
-
-    <!-- Ambient Background Glows -->
-    <div class="bg-orbs" aria-hidden="true">
-        <span class="orb orb-1"></span>
-        <span class="orb orb-2"></span>
-        <span class="orb orb-3"></span>
-    </div>
-
     <!-- Header & Navigation -->
     <header class="site-header" id="site-header">
         <nav class="navbar container" aria-label="Primary Navigation">
@@ -43,7 +33,7 @@
                     class="profile-img"
                     data-fallback-initials="SK"
                 >
-                <span class="brand-text">Sharad<span class="brand-dot">.</span></span>
+                <span class="brand-text">Sharad Kurmi</span>
             </a>
 
             <ul class="nav-links" id="nav-links">
@@ -59,10 +49,10 @@
                     type="button"
                     class="icon-btn theme-toggle"
                     id="theme-toggle"
-                    aria-label="Switch to light mode"
+                    aria-label="Switch to dark mode"
                     title="Toggle theme"
                 >
-                    <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
                 </button>
 
                 <a
@@ -115,31 +105,20 @@
         <!-- Hero Section -->
         <section id="home" class="hero section">
             <div class="container hero-grid">
-                <div class="hero-content reveal">
-                    <div class="availability-pill">
-                        <span class="pulse-dot" aria-hidden="true"></span>
-                        <span>Open to Internships &amp; Full-Stack Projects</span>
-                    </div>
-
-                    <h1 class="hero-title">
-                        Hi, I'm <span class="animated-name">Sharad Kurmi</span>
-                    </h1>
-
-                    <p class="hero-role" aria-live="polite">
-                        <span class="mono-bracket">&lt;</span>
-                        <span id="typed-role">Full Stack Developer</span><span class="typed-cursor" aria-hidden="true">|</span>
-                        <span class="mono-bracket">/&gt;</span>
-                    </p>
+                <div class="hero-content">
+                    <p class="hero-greeting">Hi, I'm</p>
+                    <h1 class="hero-title">Sharad Kurmi</h1>
+                    <p class="hero-subtitle">Web Developer &amp; B.Tech (IT) Student</p>
 
                     <p class="hero-description">
-                        B.Tech (IT) student at Barkatullah University, Bhopal. I build clean,
-                        responsive, and interactive web applications while continuously sharpening
-                        my skills across APIs, frontend architecture, and core computer science.
+                        I'm an Information Technology undergraduate at Barkatullah University, Bhopal.
+                        I build clean, responsive websites and practical browser-based tools using
+                        HTML, CSS, and JavaScript.
                     </p>
 
                     <div class="hero-cta">
                         <a href="#projects" class="btn btn-primary">
-                            <span>Explore Projects</span>
+                            <span>View Projects</span>
                             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                         </a>
                         <a
@@ -154,13 +133,9 @@
                             <i class="fa-regular fa-eye" aria-hidden="true"></i>
                             <span>View CV</span>
                         </button>
-                        <a href="#contact" class="btn btn-ghost">
-                            <span>Contact Me</span>
-                        </a>
                     </div>
 
                     <div class="social-row">
-                        <span class="social-label">Connect:</span>
                         <div class="social-icons">
                             <a
                                 href="https://www.linkedin.com/in/sharad-kurmi-96b32b33a"
@@ -202,32 +177,13 @@
                     </div>
                 </div>
 
-                <div class="hero-visual reveal">
-                    <div class="avatar-orbit">
-                        <div class="avatar-ring" aria-hidden="true"></div>
-                        <div class="avatar-frame">
-                            <img
-                                src="https://cdn.phototourl.com/anon/2026-12-10-bbdec596-ee1d-46fd-845c-f14dd95474b2.jpg"
-                                alt="Sharad Kurmi playing basketball at sunset"
-                                data-fallback-initials="SK"
-                            >
-                        </div>
-
-                        <div class="floating-badge badge-top">
-                            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
-                            <div>
-                                <strong>B.Tech IT</strong>
-                                <span>2024 – 2028</span>
-                            </div>
-                        </div>
-
-                        <div class="floating-badge badge-bottom">
-                            <i class="fa-solid fa-code" aria-hidden="true"></i>
-                            <div>
-                                <strong>6+ Live Builds</strong>
-                                <span>HTML • CSS • JS</span>
-                            </div>
-                        </div>
+                <div class="hero-visual">
+                    <div class="avatar-frame">
+                        <img
+                            src="https://cdn.phototourl.com/anon/2026-12-10-bbdec596-ee1d-46fd-845c-f14dd95474b2.jpg"
+                            alt="Sharad Kurmi playing basketball at sunset"
+                            data-fallback-initials="SK"
+                        >
                     </div>
                 </div>
             </div>
@@ -236,105 +192,51 @@
         <!-- About Section -->
         <section id="about" class="about section">
             <div class="container">
-                <div class="section-heading reveal">
-                    <span class="section-eyebrow">01 / About Me</span>
-                    <h2>Building with curiosity, logic &amp; clean design</h2>
+                <div class="section-heading">
+                    <h2>About Me</h2>
+                    <p class="section-subtitle">A quick overview of my background, education, and focus areas.</p>
                 </div>
 
-                <div class="about-grid">
-                    <div class="about-media reveal">
-                        <div class="dev-profile-card" aria-label="Sharad Kurmi developer profile snippet">
-                            <div class="dev-card-header">
-                                <div class="window-dots" aria-hidden="true">
-                                    <span class="dot red"></span>
-                                    <span class="dot yellow"></span>
-                                    <span class="dot green"></span>
-                                </div>
-                                <span class="dev-card-filename">sharad.profile.js</span>
-                                <span class="dev-card-badge">IT &apos;28</span>
-                            </div>
-                            <pre class="dev-card-code"><code><span class="code-kw">const</span> <span class="code-var">developer</span> = {
-  <span class="code-key">name</span>: <span class="code-str">"Sharad Kurmi"</span>,
-  <span class="code-key">role</span>: <span class="code-str">"Full Stack Developer"</span>,
-  <span class="code-key">education</span>: {
-    <span class="code-key">degree</span>: <span class="code-str">"B.Tech (IT)"</span>,
-    <span class="code-key">university</span>: <span class="code-str">"Barkatullah University"</span>,
-    <span class="code-key">batch</span>: <span class="code-str">"2024 – 2028"</span>
-  },
-  <span class="code-key">coreSubjects</span>: [
-    <span class="code-str">"DSA"</span>, <span class="code-str">"DBMS"</span>, <span class="code-str">"OS"</span>, <span class="code-str">"Networking"</span>
-  ],
-  <span class="code-key">location</span>: <span class="code-str">"Bhopal, India"</span>,
-  <span class="code-key">openToWork</span>: <span class="code-bool">true</span>
-};</code></pre>
-                            <div class="dev-card-footer">
-                                <span class="about-location-inline">
-                                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                                    <span>Bhopal, M.P., India</span>
-                                </span>
-                                <span class="status-inline">
-                                    <span class="pulse-dot" aria-hidden="true"></span>
-                                    <span>Available for Internships</span>
-                                </span>
-                            </div>
-                        </div>
+                <div class="about-layout">
+                    <div class="about-story">
+                        <p>
+                            I am a B.Tech Information Technology student at
+                            <strong>Barkatullah University, Bhopal</strong> (2024–2028) and a
+                            self-driven web developer. I focus on writing clean, responsive frontend
+                            code and building real browser applications that solve everyday problems.
+                        </p>
+                        <p>
+                            Alongside web development, I am studying core computer science subjects
+                            including Data Structures, DBMS, Operating Systems, and Computer
+                            Networking. I am looking for internships and entry-level opportunities
+                            where I can learn from experienced engineers and contribute to real projects.
+                        </p>
                     </div>
 
-                    <div class="about-body reveal">
-                        <h3>Hello! I'm Sharad Kurmi.</h3>
-                        <p>
-                            I am a <strong>Full-Stack Developer in progress</strong> and a
-                            <strong>B.Tech Information Technology</strong> student at Barkatullah
-                            University (2024–2028). I enjoy turning ideas into responsive,
-                            user-friendly web interfaces and learning how systems work end to end
-                            — from frontend interactions and APIs to authentication and databases.
-                        </p>
-                        <p>
-                            Alongside building hands-on web applications and browser games, I
-                            actively study core computer science subjects including Data Structures,
-                            DBMS, Operating Systems, and Computer Networking. I'm eager to join a
-                            team through internships or collaborative builds where I can learn fast
-                            and contribute meaningfully.
-                        </p>
+                    <div class="about-details-grid">
+                        <article class="detail-card">
+                            <span class="detail-label">Education</span>
+                            <h3>B.Tech in Information Technology</h3>
+                            <p>Barkatullah University, Bhopal (2024 – 2028)</p>
+                        </article>
 
-                        <div class="info-cards">
-                            <article class="info-card">
-                                <div class="info-card-icon">
-                                    <i class="fa-solid fa-university" aria-hidden="true"></i>
-                                </div>
-                                <div>
-                                    <h4>Education</h4>
-                                    <p class="info-title">B.Tech in Information Technology</p>
-                                    <p class="info-sub">Barkatullah University • 2024 – 2028</p>
-                                </div>
-                            </article>
+                        <article class="detail-card">
+                            <span class="detail-label">Core Subjects</span>
+                            <h3>CS Fundamentals</h3>
+                            <p>Data Structures, DBMS, Operating Systems &amp; Networking</p>
+                        </article>
 
-                            <article class="info-card">
-                                <div class="info-card-icon">
-                                    <i class="fa-solid fa-rocket" aria-hidden="true"></i>
-                                </div>
-                                <div>
-                                    <h4>Career Goal</h4>
-                                    <p class="info-title">Internships &amp; Entry-Level Roles</p>
-                                    <p class="info-sub">Web Development • APIs • Problem Solving</p>
-                                </div>
-                            </article>
-                        </div>
+                        <article class="detail-card">
+                            <span class="detail-label">Location</span>
+                            <h3>Bhopal, Madhya Pradesh</h3>
+                            <p>Open to remote &amp; on-site internships across India</p>
+                        </article>
 
-                        <div class="stats-strip">
-                            <div class="stat-box">
-                                <span class="stat-value">6+</span>
-                                <span class="stat-label">Web &amp; JS Projects</span>
-                            </div>
-                            <div class="stat-box">
-                                <span class="stat-value">10+</span>
-                                <span class="stat-label">Languages &amp; Tools</span>
-                            </div>
-                            <div class="stat-box">
-                                <span class="stat-value">2028</span>
-                                <span class="stat-label">B.Tech Graduation</span>
-                            </div>
-                        </div>
+                        <article class="detail-card">
+                            <span class="detail-label">Focus</span>
+                            <h3>Full-Stack Development</h3>
+                            <p>HTML5, CSS3, JavaScript, REST APIs &amp; Git/GitHub</p>
+                        </article>
                     </div>
                 </div>
             </div>
@@ -343,15 +245,14 @@
         <!-- Skills Section -->
         <section id="skills" class="skills section">
             <div class="container">
-                <div class="section-heading reveal">
-                    <span class="section-eyebrow">02 / Skills &amp; Stack</span>
-                    <h2>Technologies &amp; Core Foundations</h2>
+                <div class="section-heading">
+                    <h2>Skills &amp; Tools</h2>
                     <p class="section-subtitle">
-                        The languages, frontend tools, and CS fundamentals I use to design and build applications.
+                        Languages, tools, and subjects I work with.
                     </p>
                 </div>
 
-                <div class="filter-bar reveal" role="tablist" aria-label="Filter skills by category">
+                <div class="filter-bar" role="tablist" aria-label="Filter skills by category">
                     <button type="button" class="filter-btn active" data-skill-filter="all" role="tab" aria-selected="true">All</button>
                     <button type="button" class="filter-btn" data-skill-filter="web" role="tab" aria-selected="false">Web &amp; APIs</button>
                     <button type="button" class="filter-btn" data-skill-filter="languages" role="tab" aria-selected="false">Languages</button>
@@ -359,88 +260,74 @@
                 </div>
 
                 <div class="skills-grid">
-                    <div class="skill-card reveal" data-category="web">
+                    <div class="skill-card" data-category="web">
                         <i class="devicon-html5-plain colored" aria-hidden="true"></i>
                         <h3>HTML5</h3>
-                        <span class="skill-tag">Semantic Markup</span>
                     </div>
 
-                    <div class="skill-card reveal" data-category="web">
+                    <div class="skill-card" data-category="web">
                         <i class="devicon-css3-plain colored" aria-hidden="true"></i>
                         <h3>CSS3</h3>
-                        <span class="skill-tag">Responsive UI</span>
                     </div>
 
-                    <div class="skill-card reveal" data-category="web">
+                    <div class="skill-card" data-category="web">
                         <i class="devicon-javascript-plain colored" aria-hidden="true"></i>
                         <h3>JavaScript</h3>
-                        <span class="skill-tag">DOM &amp; Logic</span>
                     </div>
 
-                    <div class="skill-card reveal" data-category="web">
-                        <i class="fa-solid fa-plug-circle-bolt skill-fa-icon accent-blue" aria-hidden="true"></i>
-                        <h3>REST APIs &amp; Auth</h3>
-                        <span class="skill-tag">Integrations</span>
+                    <div class="skill-card" data-category="web">
+                        <i class="fa-solid fa-plug skill-fa-icon" aria-hidden="true"></i>
+                        <h3>REST APIs</h3>
                     </div>
 
-                    <div class="skill-card reveal" data-category="languages">
+                    <div class="skill-card" data-category="languages">
                         <i class="devicon-python-plain colored" aria-hidden="true"></i>
                         <h3>Python</h3>
-                        <span class="skill-tag">Scripting &amp; Logic</span>
                     </div>
 
-                    <div class="skill-card reveal" data-category="languages">
+                    <div class="skill-card" data-category="languages">
                         <i class="devicon-c-plain colored" aria-hidden="true"></i>
                         <h3>C</h3>
-                        <span class="skill-tag">Core Programming</span>
                     </div>
 
-                    <div class="skill-card reveal" data-category="languages">
+                    <div class="skill-card" data-category="languages">
                         <i class="devicon-cplusplus-plain colored" aria-hidden="true"></i>
                         <h3>C++</h3>
-                        <span class="skill-tag">OOP &amp; DSA</span>
                     </div>
 
-                    <div class="skill-card reveal" data-category="languages">
+                    <div class="skill-card" data-category="languages">
                         <i class="devicon-java-plain colored" aria-hidden="true"></i>
                         <h3>Java</h3>
-                        <span class="skill-tag">Object-Oriented</span>
                     </div>
 
-                    <div class="skill-card reveal" data-category="tools">
+                    <div class="skill-card" data-category="tools">
                         <i class="devicon-git-plain colored" aria-hidden="true"></i>
                         <h3>Git</h3>
-                        <span class="skill-tag">Version Control</span>
                     </div>
 
-                    <div class="skill-card reveal" data-category="tools">
+                    <div class="skill-card" data-category="tools">
                         <i class="devicon-github-original adaptive-icon" aria-hidden="true"></i>
                         <h3>GitHub</h3>
-                        <span class="skill-tag">Collaboration &amp; Pages</span>
                     </div>
 
-                    <div class="skill-card reveal" data-category="tools">
+                    <div class="skill-card" data-category="tools">
                         <i class="devicon-vscode-plain colored" aria-hidden="true"></i>
                         <h3>VS Code</h3>
-                        <span class="skill-tag">Dev Environment</span>
                     </div>
 
-                    <div class="skill-card reveal" data-category="tools">
-                        <i class="fa-solid fa-database skill-fa-icon accent-orange" aria-hidden="true"></i>
+                    <div class="skill-card" data-category="tools">
+                        <i class="fa-solid fa-database skill-fa-icon" aria-hidden="true"></i>
                         <h3>DBMS</h3>
-                        <span class="skill-tag">Data Modeling</span>
                     </div>
 
-                    <div class="skill-card reveal" data-category="tools">
-                        <i class="fa-solid fa-diagram-project skill-fa-icon accent-purple" aria-hidden="true"></i>
+                    <div class="skill-card" data-category="tools">
+                        <i class="fa-solid fa-diagram-project skill-fa-icon" aria-hidden="true"></i>
                         <h3>Data Structures</h3>
-                        <span class="skill-tag">Problem Solving</span>
                     </div>
 
-                    <div class="skill-card reveal" data-category="tools">
-                        <i class="fa-solid fa-network-wired skill-fa-icon accent-teal" aria-hidden="true"></i>
+                    <div class="skill-card" data-category="tools">
+                        <i class="fa-solid fa-network-wired skill-fa-icon" aria-hidden="true"></i>
                         <h3>OS &amp; Networking</h3>
-                        <span class="skill-tag">CS Fundamentals</span>
                     </div>
                 </div>
             </div>
@@ -449,15 +336,14 @@
         <!-- Projects Section -->
         <section id="projects" class="projects section">
             <div class="container">
-                <div class="section-heading reveal">
-                    <span class="section-eyebrow">03 / Projects</span>
-                    <h2>Featured Work &amp; Interactive Builds</h2>
+                <div class="section-heading">
+                    <h2>Projects</h2>
                     <p class="section-subtitle">
-                        Hands-on web interfaces, utilities, and interactive JavaScript games I've built.
+                        Web applications, utilities, and JavaScript games I have built.
                     </p>
                 </div>
 
-                <div class="filter-bar reveal" role="tablist" aria-label="Filter projects by type">
+                <div class="filter-bar" role="tablist" aria-label="Filter projects by type">
                     <button type="button" class="filter-btn active" data-project-filter="all" role="tab" aria-selected="true">All (6)</button>
                     <button type="button" class="filter-btn" data-project-filter="webapp" role="tab" aria-selected="false">Web Apps (4)</button>
                     <button type="button" class="filter-btn" data-project-filter="game" role="tab" aria-selected="false">Games (2)</button>
@@ -465,20 +351,20 @@
 
                 <div class="projects-grid">
                     <!-- Featured Project: Easy PDF -->
-                    <article class="project-card reveal" data-project-type="webapp">
+                    <article class="project-card" data-project-type="webapp">
                         <div class="project-thumb">
                             <img src="project-6.png" alt="Easy PDF Online Converter and Editor screenshot" loading="lazy">
                         </div>
                         <div class="project-content">
                             <div class="project-meta">
-                                <span class="project-category">Featured Web App</span>
+                                <span class="project-category">Web App</span>
                                 <span class="project-badge live">Live Site</span>
                             </div>
                             <h3>Easy PDF — Converter &amp; Editor</h3>
                             <p>
-                                Complete 100% client-side PDF toolkit featuring 27 tools to merge, split,
-                                compress, convert (Word, Excel, PPT, Images), sign, OCR, and protect PDFs
-                                privately inside the browser.
+                                Client-side PDF toolkit featuring 27 tools to merge, split, compress,
+                                convert (Word, Excel, PPT, Images), sign, OCR, and protect PDFs directly
+                                inside the browser.
                             </p>
                             <div class="tech-tags">
                                 <span>HTML5</span>
@@ -502,7 +388,7 @@
                                     class="btn-card-secondary preview-btn"
                                     data-title="Easy PDF — Converter &amp; Editor"
                                     data-image="project-6.png"
-                                    data-desc="A full-featured 100% browser-based PDF suite with 27 working tools: Merge, Split, Organize, Compress, Image/Word/Excel/PPT conversions, Sign, Watermark, Redact, OCR, and 128-bit PDF encryption — with zero server uploads."
+                                    data-desc="A full-featured 100% browser-based PDF suite with 27 working tools: Merge, Split, Organize, Compress, Image/Word/Excel/PPT conversions, Sign, Watermark, Redact, OCR, and 128-bit PDF encryption."
                                     data-tags="HTML5,CSS3,JavaScript,pdf-lib,PDF.js"
                                     data-url="https://sharadkurmi35-dotcom.github.io/easy-pdf/"
                                     data-cta="Open Live Site"
@@ -514,20 +400,21 @@
                         </div>
                     </article>
 
-                    <!-- Project 1 -->
-                    <article class="project-card reveal" data-project-type="webapp">
-                        <div class="project-thumb">
-                            <img src="project-1.jpg" alt="Personal Portfolio v1 screenshot" loading="lazy">
+                    <!-- Auto-Syncing Live Portfolio Project -->
+                    <article class="project-card" data-project-type="webapp">
+                        <div class="project-thumb live-preview-stage" id="live-portfolio-stage">
+                            <img src="project-1.jpg" alt="Personal Portfolio screenshot" class="live-preview-fallback">
                         </div>
                         <div class="project-content">
                             <div class="project-meta">
-                                <span class="project-category">Web App</span>
-                                <span class="project-badge live">Live Site</span>
+                                <span class="project-category">Live Sync</span>
+                                <span class="project-badge live">Auto-Updated</span>
                             </div>
-                            <h3>Personal Portfolio v1</h3>
+                            <h3>Personal Portfolio</h3>
                             <p>
-                                Responsive personal portfolio built from scratch featuring an animated
-                                gradient hero, cursor spotlight effect, and working EmailJS contact delivery.
+                                My responsive personal portfolio website built with HTML, CSS, and
+                                JavaScript — automatically reflecting my latest live layout, projects,
+                                resume viewer, and contact integration.
                             </p>
                             <div class="tech-tags">
                                 <span>HTML5</span>
@@ -548,9 +435,10 @@
                                 <button
                                     type="button"
                                     class="btn-card-secondary preview-btn"
-                                    data-title="Personal Portfolio v1"
+                                    data-live-self="true"
+                                    data-title="Personal Portfolio (Live Preview)"
                                     data-image="project-1.jpg"
-                                    data-desc="My first responsive portfolio website built with HTML, CSS, and JavaScript, featuring a custom cursor spotlight effect, social links, and EmailJS contact form integration."
+                                    data-desc="Live miniature preview of my current portfolio website. Whenever I update any colors, layout, or projects in my portfolio, this preview updates automatically."
                                     data-tags="HTML5,CSS3,JavaScript,EmailJS"
                                     data-url="https://sharadkurmi35-dotcom.github.io/portfolio/"
                                     data-cta="Open Live Site"
@@ -563,7 +451,7 @@
                     </article>
 
                     <!-- Project 2 -->
-                    <article class="project-card reveal" data-project-type="webapp">
+                    <article class="project-card" data-project-type="webapp">
                         <div class="project-thumb">
                             <img src="project-2.jpg" alt="Interactive Date Proposal Web App screenshot" loading="lazy">
                         </div>
@@ -575,7 +463,7 @@
                             <h3>Interactive Date Proposal UI</h3>
                             <p>
                                 A playful interactive dating prompt web application built with centered
-                                card layout, custom illustrations, and engaging button interactions.
+                                card layout, custom illustrations, and interactive button states.
                             </p>
                             <div class="tech-tags">
                                 <span>HTML5</span>
@@ -610,7 +498,7 @@
                     </article>
 
                     <!-- Project 3 -->
-                    <article class="project-card reveal" data-project-type="webapp">
+                    <article class="project-card" data-project-type="webapp">
                         <div class="project-thumb">
                             <img src="project-3.jpg" alt="Neumorphic Calculator App screenshot" loading="lazy">
                         </div>
@@ -621,12 +509,12 @@
                             </div>
                             <h3>Neumorphic Calculator</h3>
                             <p>
-                                Dark-mode calculator interface featuring soft neumorphic 3D button shadows,
-                                clear/delete controls, and smooth real-time arithmetic evaluation.
+                                Dark-mode calculator interface featuring soft neumorphic button shadows,
+                                clear/delete controls, and real-time arithmetic evaluation.
                             </p>
                             <div class="tech-tags">
                                 <span>HTML5</span>
-                                <span>Neumorphism CSS</span>
+                                <span>CSS3</span>
                                 <span>JavaScript</span>
                             </div>
                             <div class="project-actions">
@@ -645,7 +533,7 @@
                                     data-title="Neumorphic Calculator"
                                     data-image="project-3.jpg"
                                     data-desc="A clean calculator web app with soft neumorphic button styling, AC and DE controls, decimal support, and multi-digit arithmetic operations."
-                                    data-tags="HTML5,Neumorphism CSS,JavaScript"
+                                    data-tags="HTML5,CSS3,JavaScript"
                                     data-url="https://www.linkedin.com/posts/sharad-kurmi-96b32b33a_html-css-webdesign-activity-7384311410622799872-3XWS?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFUfNaMBU1IBFcl0ZFSaDNFJb5Mb-Gx4has"
                                     data-cta="View LinkedIn Demo"
                                 >
@@ -657,7 +545,7 @@
                     </article>
 
                     <!-- Project 4 -->
-                    <article class="project-card reveal" data-project-type="game">
+                    <article class="project-card" data-project-type="game">
                         <div class="project-thumb">
                             <img src="project-4.jpg" alt="Rock Paper Scissors Game screenshot" loading="lazy">
                         </div>
@@ -668,13 +556,13 @@
                             </div>
                             <h3>Rock Paper Scissors Game</h3>
                             <p>
-                                Interactive browser game pitted against a computer opponent with choice
-                                icons, live score tracking, and instant win/loss/draw outcome banners.
+                                Interactive browser game against a computer opponent with choice icons,
+                                live score tracking, and instant win/loss/draw banners.
                             </p>
                             <div class="tech-tags">
                                 <span>HTML5</span>
                                 <span>CSS3</span>
-                                <span>JS Game Logic</span>
+                                <span>JavaScript</span>
                             </div>
                             <div class="project-actions">
                                 <a
@@ -691,8 +579,8 @@
                                     class="btn-card-secondary preview-btn"
                                     data-title="Rock Paper Scissors Game"
                                     data-image="project-4.jpg"
-                                    data-desc="Classic Rock Paper Scissors game against randomized computer choices, complete with persistent round scoreboard and color-coded result feedback."
-                                    data-tags="HTML5,CSS3,JS Game Logic"
+                                    data-desc="Classic Rock Paper Scissors game against randomized computer choices, complete with persistent round scoreboard and result feedback."
+                                    data-tags="HTML5,CSS3,JavaScript"
                                     data-url="https://www.linkedin.com/posts/sharad-kurmi-96b32b33a_webdevelopment-javascript-codingjourney-activity-7382883660087144448-aW73?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFUfNaMBU1IBFcl0ZFSaDNFJb5Mb-Gx4has"
                                     data-cta="View LinkedIn Demo"
                                 >
@@ -704,7 +592,7 @@
                     </article>
 
                     <!-- Project 5 -->
-                    <article class="project-card reveal" data-project-type="game">
+                    <article class="project-card" data-project-type="game">
                         <div class="project-thumb">
                             <img src="project-5.jpg" alt="Tic Tac Toe Game screenshot" loading="lazy">
                         </div>
@@ -716,12 +604,12 @@
                             <h3>Tic Tac Toe Game</h3>
                             <p>
                                 Classic two-player 3×3 grid game built using DOM manipulation, featuring
-                                turn-switching logic, win-pattern detection, and victory celebrations.
+                                turn-switching logic, win-pattern detection, and game reset.
                             </p>
                             <div class="tech-tags">
                                 <span>HTML5</span>
                                 <span>CSS Grid</span>
-                                <span>DOM Events</span>
+                                <span>JavaScript</span>
                             </div>
                             <div class="project-actions">
                                 <a
@@ -739,7 +627,7 @@
                                     data-title="Tic Tac Toe Game"
                                     data-image="project-5.jpg"
                                     data-desc="Two-player Tic Tac Toe web game implementing 8 winning-pattern checks, turn state locking, and instant winner announcement banners."
-                                    data-tags="HTML5,CSS Grid,DOM Events"
+                                    data-tags="HTML5,CSS Grid,JavaScript"
                                     data-url="https://www.linkedin.com/posts/sharad-kurmi-96b32b33a_webdev-learningbydoing-javascriptprojects-activity-7378271613340901376-qxyN?utm_source=share&utm_medium=member_desktop&rcm=ACoAAFUfNaMBU1IBFcl0ZFSaDNFJb5Mb-Gx4has"
                                     data-cta="View LinkedIn Demo"
                                 >
@@ -756,20 +644,19 @@
         <!-- Contact Section -->
         <section id="contact" class="contact section">
             <div class="container">
-                <div class="section-heading reveal">
-                    <span class="section-eyebrow">04 / Get In Touch</span>
-                    <h2>Let's Work Together</h2>
+                <div class="section-heading">
+                    <h2>Contact</h2>
                     <p class="section-subtitle">
-                        Have a project idea, internship opportunity, or just want to say hello? Send me a message below.
+                        Have a project idea, internship opportunity, or question? Feel free to reach out.
                     </p>
                 </div>
 
                 <div class="contact-grid">
-                    <div class="contact-info-panel reveal">
+                    <div class="contact-info-panel">
                         <h3>Contact Details</h3>
                         <p class="contact-intro">
-                            I'm currently a B.Tech IT student based in Bhopal and open to internships,
-                            freelance frontend builds, and developer collaborations.
+                            Based in Bhopal, Madhya Pradesh. Available for internships, freelance web
+                            development, and collaborations.
                         </p>
 
                         <div class="contact-items">
@@ -837,14 +724,14 @@
                         </div>
                     </div>
 
-                    <form class="contact-form reveal" id="contact-form" novalidate>
+                    <form class="contact-form" id="contact-form" novalidate>
                         <div class="form-group">
                             <label for="from_name">Your Name</label>
                             <input
                                 type="text"
                                 id="from_name"
                                 name="from_name"
-                                placeholder="e.g. Aarav Sharma"
+                                placeholder="Enter your name"
                                 required
                                 autocomplete="name"
                             >
@@ -856,7 +743,7 @@
                                 type="email"
                                 id="from_email"
                                 name="from_email"
-                                placeholder="e.g. aarav@example.com"
+                                placeholder="Enter your email"
                                 required
                                 autocomplete="email"
                             >
@@ -868,7 +755,7 @@
                                 id="message"
                                 name="message"
                                 rows="5"
-                                placeholder="Tell me about your project, role, or idea..."
+                                placeholder="Write your message here..."
                                 required
                             ></textarea>
                         </div>
@@ -890,7 +777,7 @@
         <div class="container footer-inner">
             <div class="footer-brand">
                 <strong>Sharad Kurmi</strong>
-                <span>Web Developer • B.Tech IT Student • Bhopal, India</span>
+                <span>Web Developer • Bhopal, India</span>
             </div>
 
             <div class="footer-links">
@@ -914,7 +801,7 @@
             <button type="button" class="modal-close" id="modal-close" aria-label="Close preview modal">
                 <i class="fa-solid fa-xmark" aria-hidden="true"></i>
             </button>
-            <div class="modal-image-wrap">
+            <div class="modal-image-wrap" id="modal-media-wrap">
                 <img src="" alt="" id="modal-image">
             </div>
             <div class="modal-body">
